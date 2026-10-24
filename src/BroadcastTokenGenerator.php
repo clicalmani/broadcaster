@@ -1,7 +1,7 @@
 <?php
 namespace Broadcaster;
 
-use Lcobucci\JWT\Configuration;
+use Lcobucci\JWT\Token\Builder;
 use Lcobucci\JWT\Signer\Hmac\Sha256;
 use Lcobucci\JWT\Signer\Key\InMemory;
 
@@ -11,18 +11,13 @@ class BroadcastTokenGenerator
 
     public function generateSubscribeToken(array $topics): string
     {
-        $config = Configuration::forSymmetricSigner(
-            new Sha256(),
-            InMemory::plainText($this->secretKey)
-        );
+        $signer = new Sha256();
+        $key = InMemory::plainText($this->secretKey);
 
-        $now = new \DateTimeImmutable();
-
-        return $config->builder()
-            ->issuedAt($now)
-            ->expiresAt($now->modify('+1 hour'))
+        return (new Builder())
             ->withClaim('mercure', ['subscribe' => $topics]) // The authorized channels
-            ->getToken($config->signer(), $config->signingKey())
+            ->withGradualTTL(new \DateInterval('PT1H'))      // Expires after 1 hour
+            ->getToken($signer, $key)
             ->toString();
     }
 }

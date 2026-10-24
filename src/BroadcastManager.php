@@ -4,7 +4,6 @@ namespace Broadcaster;
 use Broadcaster\Drivers\BroadcasterInterface;
 use Broadcaster\Drivers\MercureBroadcaster;
 use Broadcaster\Drivers\LogBroadcaster;
-use Broadcaster\Event\ShouldBroadcastInterface;
 use Clicalmani\Core\Support\Facades\Tonka;
 use Symfony\Component\Mercure\Hub;
 use Symfony\Component\Mercure\Jwt\StaticTokenProvider;
@@ -129,7 +128,7 @@ class BroadcastManager
             ),
             'log' => new LogBroadcaster(container()->get('logger')),
             'null' => new class implements BroadcasterInterface { 
-                public function broadcast(ShouldBroadcastInterface $event): void {} 
+                public function broadcast(\Clicalmani\Task\Event\ShouldBroadcastInterface $event): void {} 
             },
             default => throw new \InvalidArgumentException("Driver [{$connectionConfig['driver']}] is not supported.")
         };

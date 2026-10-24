@@ -1,8 +1,7 @@
 <?php
 namespace Broadcaster;
 
-use Broadcaster\Event\ShouldBroadcastInterface;
-use Broadcaster\Event\ShouldDispatchAfterCommitInterface;
+use Clicalmani\Core\Support\Facades\DB;
 use Symfony\Component\Mercure\HubInterface;
 use Symfony\Component\Mercure\Update;
 

@@ -33,14 +33,11 @@ class Channel
 
     /**
      * @param \Clicalmani\Routing\Route $route
-     * @param \Closure|null $callback
+     * @param callable $callback
      */
     public function __construct(
-        private Route $route,
-        ?\Closure $callback = null
-    ) {
-        $this->callback = $callback ?? fn () => null;
-    }
+        private Route $route
+    ) {}
 
     /**
      * Register a new channel.
@@ -53,12 +50,12 @@ class Channel
     {
         /** @var ChannelBuilder $builder */
         $builder = new ChannelBuilder;
-        $route   = $builder->create($pattern, true);
+        $route   = $builder->create($pattern);
 
         $route->action = $callback; 
         Registry::addRoute($route);
 
-        return new static($route, \Closure::fromCallable($callback));
+        return new static($route);
     }
 
     /**
@@ -69,8 +66,7 @@ class Channel
      */
     public function ttl(int $seconds) : self
     {
-        $this->ttl = $seconds;
-        $this->route->channel_ttl = $seconds;
+        $this->route->ttl = $seconds;
         return $this;
     }
 

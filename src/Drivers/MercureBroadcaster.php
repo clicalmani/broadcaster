@@ -1,10 +1,9 @@
 <?php
 namespace Broadcaster\Drivers;
 
-use Broadcaster\Event\ShouldBroadcastInterface;
-use Broadcaster\Event\ShouldDispatchAfterCommitInterface;
 use Symfony\Component\Mercure\HubInterface;
 use Symfony\Component\Mercure\Update;
+use Broadcaster\Event\ShouldBroadcastInterface;
 
 class MercureBroadcaster implements BroadcasterInterface
 {
